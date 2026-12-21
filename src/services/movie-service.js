@@ -28,3 +28,16 @@ export async function getAllMovies() {
   const movies = await loadMovies();
   return movies;
 }
+
+export async function getMovieById(id) {
+  const movies = await loadMovies();
+  const movieFound = movies.find((movie) => {
+    return movie.id === id;
+  });
+
+  if (!movieFound) {
+    throw new Error("Filme não encontrado.");
+  }
+
+  return movieFound;
+}
