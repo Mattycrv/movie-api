@@ -41,3 +41,21 @@ export async function getMovieById(id) {
 
   return movieFound;
 }
+
+export async function updateMovie(id, updatedData) {
+  const movies = await loadMovies();
+  const movieIndex = movies.findIndex((movie) => movie.id === id);
+
+  if (movieIndex === -1) {
+    throw new Error("Livro não encontrado.");
+  }
+
+  const updatedMovie = {
+    ...movies[movieIndex],
+    ...updatedData,
+  };
+
+  movies[movieIndex] = updatedMovie;
+  await saveMovies(movies);
+  return updatedMovie;
+}
