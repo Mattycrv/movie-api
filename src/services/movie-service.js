@@ -23,3 +23,8 @@ export async function addMovie(movie) {
   await saveMovies(movies);
   return newMovie;
 }
+
+export async function getAllMovies() {
+  const movies = await loadMovies();
+  return movies;
+}
