@@ -47,7 +47,7 @@ export async function updateMovie(id, updatedData) {
   const movieIndex = movies.findIndex((movie) => movie.id === id);
 
   if (movieIndex === -1) {
-    throw new Error("Livro não encontrado.");
+    throw new Error("Filme não encontrado.");
   }
 
   const updatedMovie = {
@@ -58,4 +58,18 @@ export async function updateMovie(id, updatedData) {
   movies[movieIndex] = updatedMovie;
   await saveMovies(movies);
   return updatedMovie;
+}
+
+export async function removeMovie(id) {
+  const movies = await loadMovies();
+  const movieFound = movies.find((movie) => movie.id === id);
+
+  if (!movieFound) {
+    throw new Error("Filme não encontrado.");
+  }
+
+  const movieRemoved = movies.filter((movie) => movie.id !== id);
+
+  await saveMovies(movieRemoved);
+  return movieFound;
 }
